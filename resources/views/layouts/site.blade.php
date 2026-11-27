@@ -15,7 +15,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', $company)@hasSection('title') | {{ $company }}@endif</title>
     <meta name="description" content="@yield('description', $site['meta_description'] ?? '')">
-    <link rel="icon" href="{{ asset('favicon.ico') }}" type="image/svg+xml">
+<link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -77,8 +77,9 @@
 <footer class="bg-night text-white">
     <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-4">
         <div class="md:col-span-2">
-            <div class="flex items-center gap-2.5"><img src="{{ $logo }}" alt="" class="h-40 w-40 rounded-md"></div>
-            <p class="mt-4 max-w-sm text-sm leading-relaxed text-white/70">{{ $site['tagline'] ?? '' }}</p>
+<a href="{{ route('home') }}" class="inline-flex items-center">
+    <img src="{{ $logo }}" alt="{{ $company }}" class="h-14 w-auto">
+</a>            <p class="mt-4 max-w-sm text-sm leading-relaxed text-white/70">{{ $site['tagline'] ?? '' }}</p>
             <div class="mt-5 flex gap-3">
                 @foreach (['github', 'linkedin', 'twitter', 'instagram'] as $s)
                     @if (!empty($site[$s]))<a href="{{ $site[$s] }}" target="_blank" rel="noopener" aria-label="{{ ucfirst($s) }}" class="rounded-md bg-white/10 p-2.5 hover:bg-accent hover:text-ink"><x-icon :name="$s" :size="18" /></a>@endif
