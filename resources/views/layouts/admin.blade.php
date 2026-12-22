@@ -28,7 +28,7 @@
         [x-cloak] { display: none !important; }
     </style>
     <script src="https://cdn.tailwindcss.com/3.4.1"></script>
-    <script>tailwind.config = { theme: { extend: { colors: { ink: '#0B1F5C', brand: '#1E4BD8', accent: '#FFC900', mist: '#EEF3FF' } } } };</script>
+    <script>tailwind.config = { theme: { extend: { colors: { ink: '#211A1D', brand: '#9D174D', accent: '#A3B18A', mist: '#F7F4EA' } } } };</script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
 </head>
 <body class="bg-mist text-ink antialiased" x-data="{ menu: false }">

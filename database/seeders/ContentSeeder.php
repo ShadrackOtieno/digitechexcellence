@@ -34,9 +34,9 @@ class ContentSeeder extends Seeder
             'whatsapp' => '254700000000',
             'address' => 'Nairobi, Kenya',
             'hours' => 'Mon to Fri, 8:00 to 17:30 EAT',
-            'primary_color' => '#1E4BD8',
-            'ink_color' => '#0B1F5C',
-            'accent_color' => '#FFC900',
+            'primary_color' => '#9D174D',
+            'ink_color' => '#211A1D',
+            'accent_color' => '#A3B18A',
             'github' => '', 'linkedin' => '', 'twitter' => '', 'instagram' => '',
         ]);
 

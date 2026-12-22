@@ -7,13 +7,12 @@ use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ServicePageController;
 use App\Http\Controllers\SitemapController;
-use App\Http\Controllers\WorkController;
 use Illuminate\Support\Facades\Route;
 
 /* ------------------------------ Public site ------------------------------ */
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/work', [WorkController::class, 'index'])->name('work.index');
-Route::get('/work/{project:slug}', [WorkController::class, 'show'])->name('work.show');
+Route::redirect('/work', '/services');
+Route::redirect('/work/{project}', '/services');
 Route::get('/services', [ServicePageController::class, 'index'])->name('services.index');
 Route::get('/services/{service:slug}', [ServicePageController::class, 'show'])->name('services.show');
 Route::get('/about', [PageController::class, 'about'])->name('about');

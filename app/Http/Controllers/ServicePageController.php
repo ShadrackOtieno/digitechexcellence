@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Project;
 use App\Models\Service;
 
 class ServicePageController extends Controller
@@ -19,7 +18,6 @@ class ServicePageController extends Controller
         return view('site.services.show', [
             'service' => $service,
             'others' => Service::active()->where('id', '!=', $service->id)->get(),
-            'projects' => Project::active()->with(['category', 'technologies'])->where('is_featured', true)->ordered()->limit(3)->get(),
         ]);
     }
 }

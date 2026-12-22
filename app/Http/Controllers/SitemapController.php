@@ -2,17 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Project;
 use App\Models\Service;
 
 class SitemapController extends Controller
 {
     public function index()
     {
-        $urls = [route('home'), route('work.index'), route('services.index'), route('about'), route('contact'), route('start')];
-        foreach (Project::active()->get() as $p) {
-            $urls[] = route('work.show', $p->slug);
-        }
+        $urls = [route('home'), route('services.index'), route('about'), route('contact'), route('start')];
         foreach (Service::active()->get() as $s) {
             $urls[] = route('services.show', $s->slug);
         }

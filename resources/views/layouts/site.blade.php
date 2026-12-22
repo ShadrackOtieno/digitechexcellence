@@ -1,9 +1,9 @@
 @php
     $hex = fn ($v, $d) => preg_match('/^#[0-9a-fA-F]{6}$/', (string) $v) ? $v : $d;
     $rgb = function ($h) { $h = ltrim($h, '#'); return hexdec(substr($h, 0, 2)).' '.hexdec(substr($h, 2, 2)).' '.hexdec(substr($h, 4, 2)); };
-    $brand = $rgb($hex($site['primary_color'] ?? null, '#1E4BD8'));
-    $ink = $rgb($hex($site['ink_color'] ?? null, '#0B1F5C'));
-    $accent = $rgb($hex($site['accent_color'] ?? null, '#FFC900'));
+    $brand = $rgb('#9D174D');
+    $ink = $rgb('#211A1D');
+    $accent = $rgb('#A3B18A');
     $company = $site['company_name'] ?? 'DevAdvantage';
     $logo = !empty($site['logo']) ? media_url($site['logo']) : asset('images/logo.svg');
     $wa = $site['whatsapp'] ?? '';
@@ -35,8 +35,8 @@
             ink: 'rgb(var(--ink) / <alpha-value>)',
             brand: 'rgb(var(--brand) / <alpha-value>)',
             accent: 'rgb(var(--accent) / <alpha-value>)',
-            mist: '#E3EAFB',
-            night: '#06133B',
+            mist: '#F7F4EA',
+            night: '#171114',
         } } } };
     </script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
@@ -45,23 +45,23 @@
 <body class="bg-mist text-ink antialiased">
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-accent focus:px-4 focus:py-2 font-semibold">Skip to content</a>
 
-<header x-data="{ open: false }" class="sticky top-0 z-40 bg-ink text-white">
+<header x-data="{ open: false }" class="sticky top-0 z-40 border-b-4 border-accent bg-brand text-white shadow-md">
     <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
       <a href="{{ route('home') }}" class="flex items-center">
     <img src="{{ $logo }}" alt="{{ $company }}" class="h-10 w-auto">
 </a>
         <nav class="hidden items-center gap-7 md:flex" aria-label="Main">
-            @foreach ([['work.index', 'Work', 'work*'], ['services.index', 'Services', 'services*'], ['about', 'About', 'about'], ['contact', 'Contact', 'contact']] as [$r, $label, $pat])
-                <a href="{{ route($r) }}" class="border-b-2 py-5 text-sm font-semibold {{ request()->is($pat) ? 'border-accent text-accent' : 'border-transparent text-white/80 hover:text-white' }}">{{ $label }}</a>
+            @foreach ([['services.index', 'Services', 'services*'], ['about', 'About', 'about'], ['contact', 'Contact', 'contact']] as [$r, $label, $pat])
+                <a href="{{ route($r) }}" class="border-b-2 py-5 text-sm font-semibold {{ request()->is($pat) ? 'border-accent text-accent' : 'border-transparent text-white/85 hover:text-white' }}">{{ $label }}</a>
             @endforeach
             <a href="{{ route('start') }}" class="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 text-sm font-bold text-ink hover:brightness-95">Start a project <x-icon name="arrow-right" :size="16" /></a>
         </nav>
-        <button type="button" class="rounded-md p-2 md:hidden" @click="open = !open" :aria-expanded="open" aria-label="Menu">
+        <button type="button" class="rounded-md p-2 text-white hover:bg-white/10 md:hidden" @click="open = !open" :aria-expanded="open" aria-label="Menu">
             <x-icon name="menu" x-show="!open" /><x-icon name="x" x-show="open" x-cloak />
         </button>
     </div>
-    <nav x-show="open" x-cloak class="border-t border-white/10 bg-ink px-4 py-3 md:hidden" aria-label="Mobile">
-        @foreach ([['work.index', 'Work'], ['services.index', 'Services'], ['about', 'About'], ['contact', 'Contact']] as [$r, $label])
+    <nav x-show="open" x-cloak class="border-t border-white/15 bg-brand px-4 py-3 md:hidden" aria-label="Mobile">
+        @foreach ([['services.index', 'Services'], ['about', 'About'], ['contact', 'Contact']] as [$r, $label])
             <a href="{{ route($r) }}" class="block rounded-md px-3 py-3 font-semibold hover:bg-white/10">{{ $label }}</a>
         @endforeach
         <a href="{{ route('start') }}" class="mt-2 flex items-center justify-center gap-2 rounded-md bg-accent px-5 py-3 font-bold text-ink">Start a project <x-icon name="arrow-right" :size="16" /></a>

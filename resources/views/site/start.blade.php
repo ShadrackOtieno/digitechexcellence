@@ -9,7 +9,6 @@
             <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-md bg-accent"><x-icon name="check" :size="28" /></span>
             <h2 class="font-display mt-4 text-2xl font-extrabold">Thanks, we have your brief.</h2>
             <p class="mt-2 text-ink/70">Your reference is <strong>{{ session('inquiry_ref') }}</strong>. We will reply by email within one working day.</p>
-            <a href="{{ route('work.index') }}" class="mt-5 inline-block font-bold text-brand hover:underline">Browse our work while you wait</a>
         </div>
     @else
     <form method="POST" action="{{ route('start.store') }}" class="space-y-5 border-t-8 border-accent bg-white p-6 md:p-8">

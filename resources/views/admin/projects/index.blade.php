@@ -20,7 +20,6 @@
                     <td class="px-4 py-3">{{ $p->status_label }}</td>
                     <td class="px-4 py-3"><span class="rounded-full px-2.5 py-1 text-xs font-bold {{ $p->is_active ? 'bg-green-100 text-green-800' : 'bg-ink/10 text-ink/60' }}">{{ $p->is_active ? 'Yes' : 'No' }}</span></td>
                     <td class="whitespace-nowrap px-4 py-3 text-right">
-                        <a href="{{ route('work.show', $p->slug) }}" target="_blank" class="rounded-lg px-2.5 py-1.5 font-semibold text-ink/60 hover:bg-mist">View</a>
                         <a href="{{ route('admin.projects.edit', $p->id) }}" class="rounded-lg px-2.5 py-1.5 font-semibold text-brand hover:bg-mist">Edit</a>
                         <form method="POST" action="{{ route('admin.projects.destroy', $p->id) }}" class="inline" onsubmit="return confirm('Delete this project and its images?')">@csrf @method('DELETE')<button class="rounded-lg px-2.5 py-1.5 font-semibold text-red-600 hover:bg-red-50">Delete</button></form>
                     </td>

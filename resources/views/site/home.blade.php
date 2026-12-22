@@ -9,55 +9,55 @@
             <p class="mt-6 max-w-xl text-lg text-white/75">{{ $site['hero_text'] ?? '' }}</p>
             <div class="mt-9 flex flex-wrap gap-3">
                 <a href="{{ route('start') }}" class="inline-flex items-center gap-2 rounded-md bg-accent px-7 py-3.5 font-bold text-ink hover:brightness-95">Start a project <x-icon name="arrow-right" :size="18" /></a>
-                <a href="{{ route('work.index') }}" class="inline-flex items-center gap-2 rounded-md bg-brand px-7 py-3.5 font-bold text-white hover:brightness-110">See our work</a>
+                <a href="{{ route('services.index') }}" class="inline-flex items-center gap-2 rounded-md border border-white/30 px-7 py-3.5 font-bold text-white hover:bg-white/10">Explore our services</a>
             </div>
         </div>
         <div class="md:col-span-6">
-            <div class="relative mx-auto max-w-lg pb-6 pr-6">
-                <div class="absolute bottom-0 right-0 h-4/5 w-4/5 bg-accent"></div>
-                @php $hp = $heroProjects->values(); @endphp
-                @if ($hp->isNotEmpty())
-                    <div class="relative overflow-hidden rounded-md bg-white shadow-2xl">
-                        <div class="flex items-center gap-1.5 bg-night px-3 py-2"><span class="h-2 w-2 rounded-full bg-white/30"></span><span class="h-2 w-2 rounded-full bg-white/30"></span><span class="h-2 w-2 rounded-full bg-white/30"></span><span class="ml-2 truncate text-xs text-white/60">{{ $hp[0]->host }}</span></div>
-                        @if ($hp[0]->cover_url)<img src="{{ $hp[0]->cover_url }}" alt="{{ $hp[0]->title }}" class="aspect-[16/10] w-full object-cover object-top">@endif
-                    </div>
-                @endif
-                @if ($hp->count() > 1 && $hp[1]->cover_url)
-                    <div class="absolute -left-6 bottom-0 hidden w-2/5 overflow-hidden rounded-md bg-white shadow-2xl sm:block"><img src="{{ $hp[1]->cover_url }}" alt="{{ $hp[1]->title }}" class="aspect-[16/10] w-full object-cover object-top"></div>
-                @endif
+            <div class="relative mx-auto max-w-lg border border-white/15 bg-white/5 p-7 shadow-2xl backdrop-blur-sm sm:p-9">
+                <p class="text-sm font-bold uppercase tracking-[0.18em] text-accent">From idea to launch</p>
+                <h2 class="font-display mt-4 text-3xl font-bold">Software that fits the way you work.</h2>
+                <p class="mt-4 leading-relaxed text-white/70">We learn your goals, design around your customers and build practical tools your team can rely on every day.</p>
+                <ul class="mt-7 space-y-3 text-sm font-semibold">
+                    <li class="flex items-center gap-3"><span class="h-2 w-2 rounded-full bg-accent"></span>Plan and shape the right solution</li>
+                    <li class="flex items-center gap-3"><span class="h-2 w-2 rounded-full bg-accent"></span>Design and build for web and mobile</li>
+                    <li class="flex items-center gap-3"><span class="h-2 w-2 rounded-full bg-accent"></span>Launch, maintain and keep improving</li>
+                </ul>
             </div>
         </div>
     </div>
 </section>
 
-<section class="bg-accent text-ink">
-    <dl class="mx-auto grid max-w-6xl grid-cols-2 divide-x divide-ink/20 px-4 md:grid-cols-3">
-        <div class="py-6 pr-4"><dd class="font-display text-4xl font-extrabold">{{ $stats['projects'] }}</dd><dt class="text-sm font-semibold">Projects shown</dt></div>
-        <div class="py-6 pl-6 pr-4"><dd class="font-display text-4xl font-extrabold">{{ $stats['technologies'] }}</dd><dt class="text-sm font-semibold">Technologies used</dt></div>
-        @if ($stats['since'])<div class="hidden py-6 pl-6 md:block"><dd class="font-display text-4xl font-extrabold">{{ $stats['since'] }}</dd><dt class="text-sm font-semibold">Building since</dt></div>
-        @else<div class="hidden py-6 pl-6 md:block"><dd class="font-display text-4xl font-extrabold">{{ $services->count() }}</dd><dt class="text-sm font-semibold">Services</dt></div>@endif
-    </dl>
-</section>
-
-<section class="bg-brand py-20 text-white">
+<section class="bg-white py-16">
     <div class="mx-auto max-w-6xl px-4">
-        <div class="flex items-end justify-between gap-4">
-            <h2 class="font-display text-3xl font-extrabold md:text-5xl">Selected work</h2>
-            <a href="{{ route('work.index') }}" class="inline-flex items-center gap-1.5 font-bold text-accent hover:underline">All projects <x-icon name="arrow-right" :size="16" /></a>
+        <div class="max-w-3xl">
+            <p class="text-sm font-bold uppercase tracking-[0.16em] text-brand">End-to-end digital capability</p>
+            <h2 class="font-display mt-3 text-3xl font-extrabold md:text-4xl">A capable partner at every stage.</h2>
+            <p class="mt-4 text-lg leading-relaxed text-ink/70">We help turn business challenges into useful digital products, then make sure those products stay dependable as your needs grow.</p>
         </div>
-        @if ($featured->isEmpty())
-            <p class="mt-8 bg-white/10 p-8">Projects will appear here once they are added in the back office.</p>
-        @else
-            <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                @foreach ($featured->take(6) as $project)@include('partials.frame', ['project' => $project])@endforeach
-            </div>
-        @endif
+        <div class="mt-9 grid gap-4 md:grid-cols-3">
+            <article class="border-l-4 border-brand bg-mist p-6">
+                <span class="font-display text-sm font-extrabold text-brand">01 / PLAN</span>
+                <h3 class="font-display mt-3 text-xl font-bold">Find the right solution</h3>
+                <p class="mt-2 leading-relaxed text-ink/70">Clarify goals, map user needs and workflows, and shape a practical scope before development begins.</p>
+            </article>
+            <article class="border-l-4 border-brand bg-mist p-6">
+                <span class="font-display text-sm font-extrabold text-brand">02 / BUILD</span>
+                <h3 class="font-display mt-3 text-xl font-bold">Design and develop</h3>
+                <p class="mt-2 leading-relaxed text-ink/70">Create clear, accessible experiences and reliable web, mobile, commerce and integration solutions.</p>
+            </article>
+            <article class="border-l-4 border-brand bg-mist p-6">
+                <span class="font-display text-sm font-extrabold text-brand">03 / SUPPORT</span>
+                <h3 class="font-display mt-3 text-xl font-bold">Launch and improve</h3>
+                <p class="mt-2 leading-relaxed text-ink/70">Handle deployment, hosting, backups and maintenance, then keep improving the product with you.</p>
+            </article>
+        </div>
     </div>
 </section>
 
 <section class="py-20">
     <div class="mx-auto max-w-6xl px-4">
         <h2 class="font-display max-w-2xl text-3xl font-extrabold md:text-5xl">What we build</h2>
+        <p class="mt-5 max-w-3xl text-lg leading-relaxed text-ink/70">Whether you are streamlining daily operations, reaching customers online or launching a new digital product, we can help plan, build and support the right solution.</p>
         <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ($services as $s)
                 <a href="{{ route('services.show', $s->slug) }}" class="group bg-ink p-7 text-white transition hover:bg-brand">
@@ -69,33 +69,6 @@
         </div>
     </div>
 </section>
-
-@if ($technologies->isNotEmpty())
-<section class="bg-night py-16 text-white">
-    <div class="mx-auto max-w-6xl px-4">
-        <h2 class="font-display text-2xl font-extrabold text-accent">Tools we use</h2>
-        <div class="mt-6 flex flex-wrap gap-x-8 gap-y-3 font-display text-2xl font-bold md:text-3xl">
-            @foreach ($technologies as $t)<a href="{{ route('work.index', ['tech' => $t->slug]) }}" class="text-white/80 hover:text-accent">{{ $t->name }}</a>@endforeach
-        </div>
-    </div>
-</section>
-@endif
-
-@if ($testimonials->isNotEmpty())
-<section class="py-20">
-    <div class="mx-auto max-w-6xl px-4">
-        <h2 class="font-display text-3xl font-extrabold md:text-5xl">What clients say</h2>
-        <div class="mt-8 grid gap-6 md:grid-cols-3">
-            @foreach ($testimonials as $t)
-                <figure class="border-t-8 border-accent bg-white p-6">
-                    <blockquote class="text-lg">{{ $t->quote }}</blockquote>
-                    <figcaption class="mt-4 text-sm"><strong>{{ $t->author_name }}</strong>@if ($t->author_role || $t->company)<span class="text-ink/60">, {{ collect([$t->author_role, $t->company])->filter()->implode(' at ') }}</span>@endif</figcaption>
-                </figure>
-            @endforeach
-        </div>
-    </div>
-</section>
-@endif
 
 @include('partials.cta')
 @endsection

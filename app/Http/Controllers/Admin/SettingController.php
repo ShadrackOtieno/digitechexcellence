@@ -38,9 +38,9 @@ class SettingController extends Controller
             'hours' => ['Working hours', 'text'],
         ],
         'Brand colours' => [
-            'primary_color' => ['Blue (links, accents)', 'color'],
-            'ink_color' => ['Dark navy (text, footer)', 'color'],
-            'accent_color' => ['Yellow (buttons, highlights)', 'color'],
+            'primary_color' => ['Cranberry (links, accents)', 'color'],
+            'ink_color' => ['Dark charcoal (text, footer)', 'color'],
+            'accent_color' => ['Muted sage (buttons, highlights)', 'color'],
         ],
         'Social media' => [
             'github' => ['GitHub URL', 'text'],

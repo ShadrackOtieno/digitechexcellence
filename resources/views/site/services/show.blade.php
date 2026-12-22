@@ -20,11 +20,5 @@
         </div>
     </aside>
 </div>
-@if ($projects->isNotEmpty())
-<section class="mx-auto max-w-6xl px-4 pt-20">
-    <h2 class="font-display text-2xl font-extrabold">Recent work</h2>
-    <div class="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">@foreach ($projects as $project)@include('partials.frame', ['project' => $project])@endforeach</div>
-</section>
-@endif
 @include('partials.cta')
 @endsection
