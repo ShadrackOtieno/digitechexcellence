@@ -73,6 +73,8 @@ class PricingInquiryController extends Controller
         }
 
         $route = $kind === 'plan' ? 'pricing.inquire.plan' : 'pricing.inquire.service';
-        return redirect()->route($route, $id)->with('inquiry_ref', $inquiry->reference);
+        $selectedId = $itemId ?? $planId;
+
+        return redirect()->route($route, $selectedId)->with('inquiry_ref', $inquiry->reference);
     }
 }
