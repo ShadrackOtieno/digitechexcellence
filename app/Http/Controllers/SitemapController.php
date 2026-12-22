@@ -8,7 +8,7 @@ class SitemapController extends Controller
 {
     public function index()
     {
-        $urls = [route('home'), route('services.index'), route('about'), route('contact'), route('start')];
+        $urls = [route('home'), route('services.index'), route('pricing'), route('about'), route('contact'), route('start')];
         foreach (Service::active()->get() as $s) {
             $urls[] = route('services.show', $s->slug);
         }

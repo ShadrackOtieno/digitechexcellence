@@ -6,6 +6,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PricingController;
+use App\Http\Controllers\PricingInquiryController;
 use App\Http\Controllers\ServicePageController;
 use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
@@ -17,6 +18,10 @@ Route::redirect('/work/{project}', '/services');
 Route::get('/services', [ServicePageController::class, 'index'])->name('services.index');
 Route::get('/services/{service:slug}', [ServicePageController::class, 'show'])->name('services.show');
 Route::get('/pricing', [PricingController::class, 'index'])->name('pricing');
+Route::get('/pricing/inquire/service/{pricingItem}', [PricingInquiryController::class, 'serviceForm'])->name('pricing.inquire.service');
+Route::post('/pricing/inquire/service/{pricingItem}', [PricingInquiryController::class, 'storeService'])->middleware('throttle:5,1')->name('pricing.inquire.service.store');
+Route::get('/pricing/inquire/plan/{pricingPlan}', [PricingInquiryController::class, 'planForm'])->name('pricing.inquire.plan');
+Route::post('/pricing/inquire/plan/{pricingPlan}', [PricingInquiryController::class, 'storePlan'])->middleware('throttle:5,1')->name('pricing.inquire.plan.store');
 Route::get('/about', [PageController::class, 'about'])->name('about');
 
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
@@ -40,6 +45,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('categories', A\CategoryController::class)->except('show');
         Route::resource('technologies', A\TechnologyController::class)->except('show');
         Route::resource('services', A\ServiceController::class)->except('show');
+        Route::resource('pricing-categories', A\PricingCategoryController::class)->except('show');
+        Route::resource('pricing-items', A\PricingItemController::class)->except('show');
+        Route::resource('pricing-plans', A\PricingPlanController::class)->except('show');
         Route::resource('team', A\TeamController::class)->except('show');
         Route::resource('testimonials', A\TestimonialController::class)->except('show');
 

@@ -16,6 +16,8 @@ class Inquiry extends Model
         'lost' => 'Lost',
     ];
 
+    public const PRICING_TYPE = 'Pricing inquiry';
+
     public const PROJECT_TYPES = [
         'Website', 'Web application', 'Mobile app', 'E-commerce store',
         'UI/UX design', 'Cloud & DevOps', 'Integration (M-Pesa, WhatsApp, APIs)', 'Something else',
