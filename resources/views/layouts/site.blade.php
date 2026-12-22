@@ -51,7 +51,7 @@
     <img src="{{ $logo }}" alt="{{ $company }}" class="h-10 w-auto">
 </a>
         <nav class="hidden items-center gap-7 md:flex" aria-label="Main">
-            @foreach ([['services.index', 'Services', 'services*'], ['about', 'About', 'about'], ['contact', 'Contact', 'contact']] as [$r, $label, $pat])
+            @foreach ([['services.index', 'Services', 'services*'], ['pricing', 'Pricing', 'pricing'], ['about', 'About', 'about'], ['contact', 'Contact', 'contact']] as [$r, $label, $pat])
                 <a href="{{ route($r) }}" class="border-b-2 py-5 text-sm font-semibold {{ request()->is($pat) ? 'border-accent text-accent' : 'border-transparent text-white/85 hover:text-white' }}">{{ $label }}</a>
             @endforeach
             <a href="{{ route('start') }}" class="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 text-sm font-bold text-ink hover:brightness-95">Start a project <x-icon name="arrow-right" :size="16" /></a>
@@ -61,7 +61,7 @@
         </button>
     </div>
     <nav x-show="open" x-cloak class="border-t border-white/15 bg-brand px-4 py-3 md:hidden" aria-label="Mobile">
-        @foreach ([['services.index', 'Services'], ['about', 'About'], ['contact', 'Contact']] as [$r, $label])
+        @foreach ([['services.index', 'Services'], ['pricing', 'Pricing'], ['about', 'About'], ['contact', 'Contact']] as [$r, $label])
             <a href="{{ route($r) }}" class="block rounded-md px-3 py-3 font-semibold hover:bg-white/10">{{ $label }}</a>
         @endforeach
         <a href="{{ route('start') }}" class="mt-2 flex items-center justify-center gap-2 rounded-md bg-accent px-5 py-3 font-bold text-ink">Start a project <x-icon name="arrow-right" :size="16" /></a>

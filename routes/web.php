@@ -5,6 +5,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\PricingController;
 use App\Http\Controllers\ServicePageController;
 use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
@@ -15,6 +16,7 @@ Route::redirect('/work', '/services');
 Route::redirect('/work/{project}', '/services');
 Route::get('/services', [ServicePageController::class, 'index'])->name('services.index');
 Route::get('/services/{service:slug}', [ServicePageController::class, 'show'])->name('services.show');
+Route::get('/pricing', [PricingController::class, 'index'])->name('pricing');
 Route::get('/about', [PageController::class, 'about'])->name('about');
 
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
