@@ -23,7 +23,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
     <title>@yield('title', 'Back office') | {{ $site['company_name'] ?? 'Digitech Excellence' }}</title>
-    <link rel="icon" href="{{ asset('favicon1.svg') }}" type="image/svg+xml">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" type="image/svg+xml">
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Instrument Sans', system-ui, sans-serif; }
@@ -37,7 +37,7 @@
 <body class="bg-mist text-ink antialiased" x-data="{ menu: false }">
 <div class="flex min-h-screen">
     <aside :class="menu ? 'translate-x-0' : '-translate-x-full'" class="fixed inset-y-0 left-0 z-40 w-64 transform bg-ink text-white transition lg:static lg:translate-x-0">
-        <div class="flex h-16 items-center gap-2.5 px-5"><img src="{{ asset('favicon1.svg') }}" alt="" class="h-8 w-8 rounded-lg"><span class="font-display text-lg font-extrabold">{{ $site['company_name'] ?? 'DevAdvantage' }}</span></div>
+        <div class="flex h-16 items-center gap-2.5 px-5"><img src="{{ asset('favicon.ico') }}" alt="" class="h-8 w-8 rounded-lg"><span class="font-display text-lg font-extrabold">{{ $site['company_name'] ?? 'Digitech' }}</span></div>
         <nav class="space-y-1 px-3 py-3" aria-label="Back office">
             @foreach ($nav as $n)
                 <a href="{{ route($n[0]) }}" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold {{ request()->is($n[3]) ? 'bg-brand text-white' : 'text-white/70 hover:bg-white/10 hover:text-white' }}">
